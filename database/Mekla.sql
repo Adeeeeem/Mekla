@@ -90,16 +90,30 @@ CREATE TABLE public.restaurant_categories
 		(
 			category_key IN
 			(
-				'burger',
+				'pasta',
 				'pizza',
-				'spicy',
-				'sweet',
+				'burger',
+				'malawi',
+				'chapati',
+				'malfouf',
+				'fricasse',
+				'brik',
+				'tajine',
+				'couscous',
+				'ojja',
+				'lablabi',
+				'chakchouka',
+				'kafteji',
 				'traditional',
-				'sandwich',
-				'kebab',
+				'spicy',
 				'seafood',
+				'fish',
+				'merguez',
+				'grill',
 				'dessert',
-				'drink'
+				'drink',
+				'cafe',
+				'juice'
 			)
 		)
 );
@@ -251,70 +265,3 @@ CREATE TRIGGER update_restaurant_rating
 AFTER INSERT OR UPDATE OR DELETE ON public.reviews
 FOR EACH ROW
 EXECUTE FUNCTION public.update_restaurant_average_rating();
-
--- =============================================================================
--- INITIAL DATA : Tunisian Governorates (24 governorates + Grand Tunis)
--- =============================================================================
-INSERT INTO public.gouvernorats (name) VALUES
-('Grand Tunis'),
-('Ariana'),
-('Béja'),
-('Ben Arous'),
-('Bizerte'),
-('Gabès'),
-('Gafsa'),
-('Jendouba'),
-('Kairouan'),
-('Kasserine'),
-('Kebili'),
-('Kef'),
-('Mahdia'),
-('Manouba'),
-('Medenine'),
-('Monastir'),
-('Nabeul'),
-('Sfax'),
-('Sidi Bouzid'),
-('Siliana'),
-('Sousse'),
-('Tataouine'),
-('Tozeur'),
-('Tunis'),
-('Zaghouan');
-
--- Link Grand Tunis governorates to parent
-UPDATE public.gouvernorats
-SET parent_id = 1
-WHERE name IN
-(
-	'Tunis',
-	'Ariana',
-	'Ben Arous',
-	'Manouba'
-);
-
--- =============================================================================
--- INITIAL DATA : Restaurant Categories
--- =============================================================================
-INSERT INTO public.restaurant_categories (category_key) VALUES
-('burger'),
-('pizza'),
-('spicy'),
-('sweet'),
-('traditional'),
-('sandwich'),
-('kebab'),
-('seafood'),
-('dessert'),
-('drink');
-
--- =============================================================================
--- INITIAL DATA : Dietary Options
--- =============================================================================
-INSERT INTO public.restaurant_dietary_options (dietary_key) VALUES
-('gluten_free'),
-('dairy_free'),
-('sugar_free'),
-('nut_free'),
-('vegan'),
-('vegetarian');

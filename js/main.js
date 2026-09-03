@@ -25,7 +25,7 @@ function loadFilters() {
     });
 
     // Populate categories
-    var categories = ['Burger', 'Pizza', 'Traditional', 'Kebab', 'Seafood', 'Sandwich', 'Spicy', 'Dessert', 'Drink'];
+    var categories = ['Pasta', 'Pizza', 'Burger', 'Malawi', 'Chapati', 'Malfouf', 'Fricasse', 'Brik', 'Tajine', 'Couscous', 'Ojja', 'Lablabi', 'Chakchouka', 'Kafteji', 'Traditional', 'Spicy', 'Seafood', 'Fish', 'Merguez', 'Grill', 'Dessert', 'Drink', 'Cafe', 'Juice'];
     categories.forEach(function(c) {
         $('#categoryFilter').append('<option value="' + c + '">' + c + '</option>');
     });
@@ -52,17 +52,6 @@ function loadRestaurants() {
 
 function renderRestaurants(restaurants) {
     var $grid = $('#restaurantsGrid');
-    var icons = {
-        'Traditional': '🥙',
-        'Pizza': '🍕',
-        'Burger': '🍔',
-        'Kebab': '🥩',
-        'Seafood': '🦐',
-        'Sandwich': '🥪',
-        'Spicy': '🌶️',
-        'Dessert': '🍰',
-        'Drink': '🥤'
-    };
 
     $grid.html('');
 
@@ -76,7 +65,7 @@ function renderRestaurants(restaurants) {
     $('#resultsCount').text(restaurants.length);
 
     restaurants.forEach(function(r, index) {
-        var icon = icons[r.category] || '🍽️';
+        var icon = '🍽️';
         var card = $(
             '<div class="restaurant-card" style="opacity:0">' +
                 '<div class="restaurant-image">' +
